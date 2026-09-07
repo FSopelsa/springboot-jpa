@@ -30,5 +30,18 @@ public class User {
     private Instant createDate;
 
 
+    @PrePersist
+    void prePersist() {
+        this.createDate = Instant.now();
+    }
+
+    @PreUpdate
+    void preUpdate() {
+    }
+
+
+
+
+
 
 }
