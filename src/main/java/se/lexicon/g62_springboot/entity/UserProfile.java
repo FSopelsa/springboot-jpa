@@ -11,6 +11,7 @@ import lombok.*;
 @EqualsAndHashCode(exclude = "user")
 
 @Entity
+@Table(name = "user_profiles")
 public class UserProfile {
 
     @Id

@@ -14,6 +14,7 @@ import java.time.Instant;
 @EqualsAndHashCode
 
 @Entity
+@Table(name = "users")
 public class User {
 
     @Id

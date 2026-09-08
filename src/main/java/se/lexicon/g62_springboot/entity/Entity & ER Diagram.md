@@ -3,16 +3,16 @@
 title: Entity Relationship Diagram
 ---
 
-erDiagram user ||--|| user_profile : "has one"
+erDiagram users ||--|| user_profiles : "has one"
 
-    user {
+    users {
         bigint id PK
         varchar(100) email UK
         varchar(100) full_name
         datetime(6) create_date
     }
 
-    user_profile {
+    user_profiles {
         bigint id PK
         varchar(100) nickname
         varchar(20) phone_number

@@ -30,11 +30,13 @@ public class UserDaoImpl implements UserDao {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Optional<User> findById(Long id) {
         return Optional.ofNullable(entityManager.find(User.class, id));
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<User> findAll() {
         return entityManager.createQuery("SELECT u FROM User u", User.class).getResultList();
     }
@@ -53,6 +55,7 @@ public class UserDaoImpl implements UserDao {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Optional<User> findByEmail(String email) {
         return entityManager.createQuery("SELECT u FROM User u WHERE u.email = :email", User.class)
                 .setParameter("email", email)
@@ -61,6 +64,7 @@ public class UserDaoImpl implements UserDao {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<User> findByFullNameContaining(String name) {
         return entityManager.createQuery("SELECT u FROM User u WHERE u.fullName LIKE :name", User.class)
                 .setParameter("name", "%" + name + "%")
@@ -68,6 +72,7 @@ public class UserDaoImpl implements UserDao {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<User> findByCreateDateAfter(Instant date) {
         return entityManager.createQuery("SELECT u FROM User u WHERE u.createDate > :date", User.class)
                 .setParameter("date", date)
@@ -75,6 +80,7 @@ public class UserDaoImpl implements UserDao {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public boolean existsByEmail(String email) {
         Long count = entityManager.createQuery("SELECT COUNT(u) FROM User u WHERE u.email = :email", Long.class)
                 .setParameter("email", email)
@@ -85,9 +91,12 @@ public class UserDaoImpl implements UserDao {
     @Override
     @Transactional
     public int updateFullNameByEmail(String name, String email) {
-        return entityManager.createQuery("UPDATE User u SET u.fullName = :name WHERE u.email = :email")
+        entityManager.flush();
+        int updated = entityManager.createQuery("UPDATE User u SET u.fullName = :name WHERE u.email = :email")
                 .setParameter("name", name)
                 .setParameter("email", email)
                 .executeUpdate();
+        entityManager.clear();
+        return updated;
     }
 }
