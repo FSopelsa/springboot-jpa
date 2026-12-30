@@ -36,6 +36,7 @@ The default profile is `local`, which uses an in-memory H2 database:
 ```
 
 The application starts on `http://localhost:8080`. It has no application endpoints yet, but the H2 console is available at `http://localhost:8080/h2-console` while the application is running.
+The local profile also inserts three example users and profiles for exploration.
 
 Use these H2 console values:
 
@@ -51,7 +52,7 @@ The existing development profile expects MySQL on port `3307`:
 .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=dev"
 ```
 
-It currently uses database `event_db` and the local credentials configured in `application-dev.properties`. The development profile uses `ddl-auto=create`, so it recreates the schema on startup. Do not use that profile for important data.
+It currently uses database `springboot_jpa` and the local credentials configured in `application-dev.properties`. The development profile uses `ddl-auto=create`, so it recreates the schema on startup. Do not use that profile for important data.
 
 ## Project structure
 
